@@ -1,0 +1,22 @@
+<div class="turno-form">
+  <h2 class="turno-title">Agendar Turno</h2>
+  <div class="form-group" style="display: flex; align-items: center; gap: 12px;">
+    <label for="cedula">Cédula:</label>
+    <input id="cedula" [(ngModel)]="cedula" placeholder="Ingrese su cédula" />
+    <button class="turno-form-btn" (click)="buscarUsuario()">Buscar</button>
+  </div>
+  <div *ngIf="usuario">
+    <h3>Bienvenido, {{ usuario.nombre }}</h3>
+    <button (click)="cargarTurnos()">Ver turnos disponibles</button>
+    <div *ngIf="turnosDisponibles.length">
+      <h4>Seleccione un turno:</h4>
+      <div class="calendario-turnos">
+        <div *ngFor="let turno of turnosDisponibles" class="turno-item" [class.seleccionado]="turno === turnoSeleccionado" (click)="seleccionarTurno(turno)">
+          {{ turno.fecha | date:'short' }} - {{ turno.descripcion }}
+        </div>
+      </div>
+      <button [disabled]="!turnoSeleccionado" (click)="solicitarTurno()">Solicitar Turno</button>
+    </div>
+  </div>
+  <div *ngIf="mensaje" class="mensaje">{{ mensaje }}</div>
+</div>

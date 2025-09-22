@@ -1,10 +1,9 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { GeneracionTurnos } from "./generacion-turnos/generacion-turnos";
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, GeneracionTurnos],
+  imports: [RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

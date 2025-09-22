@@ -1,4 +1,9 @@
 <h2 class="turno-title">Generar Turnos</h2>
+<div style="margin-bottom: 1rem;">
+  <a class="btn-agendar" routerLink="/agendar-turno" style="cursor:pointer; display:inline-block; padding:0.5rem 1.5rem; background:#1976d2; color:#fff; border-radius:4px; text-decoration:none; font-weight:500;">
+    Agendar un turno
+  </a>
+</div>
 <div class="turno-comercio" *ngIf="servicios.length > 0">
   {{ servicios[0].nomComercio }}
 </div>
